@@ -1,10 +1,39 @@
 #include <iostream>
 #include <random>
 #include <limits>
+#include <iomanip>
+#include <thread>
+#include <chrono>
 
 int numero = 0;
 float x = 0;
 float y = 0;
+
+unsigned long long simulateJackpot(std::mt19937 &gen, std::uniform_int_distribution<int> &dist, bool animate) {
+    int prev1 = -1, prev2 = -1;
+    unsigned long long rolls = 0;
+
+    while (true) {
+        int num = dist(gen);
+        ++rolls;
+
+        // Show animation only if enabled and rolls < 500
+        if (animate && rolls < 500) {
+            if (rolls % 5 == 0) { // Print every 5th number for speed
+                std::cout << num << " ";
+                std::cout.flush();
+                std::this_thread::sleep_for(std::chrono::milliseconds(2)); // much faster
+            }
+        }
+
+        if (num == prev1 && prev1 == prev2) {
+            return rolls; // Jackpot hit
+        }
+
+        prev2 = prev1;
+        prev1 = num;
+    }
+}
 
 void info() {
 
@@ -59,31 +88,41 @@ void devision() {
 }
 void lucky8() {
 std::random_device rd;
-    std::mt19937 gen(rd()); // Mersenne Twister engine
-    std::uniform_int_distribution<int> dist(1, 100); // Numbers between 1 and 100
+    std::mt19937 gen(rd());
+    std::uniform_int_distribution<int> dist(1, 100);
 
-    int prev1 = -1, prev2 = -1; // Track last two numbers
-    bool jackpot = false;
-    unsigned long long rolls = 0; // Count how many rolls it took
+    const int trials = 20000; // For probability estimation
 
-    std::cout << "Rolling until jackpot...\n";
+    char choice;
+    do {
+        std::cout << "\nRolling until jackpot...\n";
+        unsigned long long rolls = simulateJackpot(gen, dist, true);
 
-    while (!jackpot) {
-        int num = dist(gen);
-        ++rolls;
-        std::cout << num << " ";
+        std::cout << "\nI just hit a jackpot after " << rolls << " rolls!\n";
 
-        // Check if last 3 numbers are the same
-        if (num == prev1 && prev1 == prev2) {
-            std::cout << "\nI just hit a jackpot after " << rolls << " rolls!\n";
-            jackpot = true;
+        // Luck score
+        double luckScore = 100000.0 / rolls;
+        std::cout << "Your luck score: " << std::fixed << std::setprecision(2) << luckScore << "\n";
+
+        // Probability estimation
+        unsigned long long totalRolls = 0;
+        for (int i = 0; i < trials; ++i) {
+            totalRolls += simulateJackpot(gen, dist, false);
         }
+        double avgRolls = static_cast<double>(totalRolls) / trials;
+        double jackpotChance = 1.0 / avgRolls;
 
-        // Shift history
-        prev2 = prev1;
-        prev1 = num;
+        std::cout << "Average rolls to hit jackpot (simulated): " << avgRolls << "\n";
+        std::cout << "Estimated chance of jackpot per roll: " << jackpotChance * 100 << "%\n";
+
+        std::cout << "\nDo you want to roll again? (y/n): ";
+        std::cin >> choice;
+
+    } while (!(choice == 'n' || choice == 'N'));
+
+    std::cout << "Thanks for playing!\n";
     }
-}
+
 
 
 
