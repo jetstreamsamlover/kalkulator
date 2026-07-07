@@ -1,0 +1,2 @@
+The most it took: 60652 rolls!, luck score : 1.65
+The least: 35, luck score : 2857.14
