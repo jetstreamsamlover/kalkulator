@@ -18,7 +18,7 @@ unsigned long long simulateJackpot(std::mt19937 &gen, std::uniform_int_distribut
         ++rolls;
 
         // Show animation only if enabled and rolls < 5000
-        if (animate && rolls < 5000) {
+        if (animate && rolls < 50000) {
             if (rolls % 10 == 0) { // Print every 10th number for speed
                 std::cout << num << " ";
                 std::cout.flush();
@@ -62,7 +62,7 @@ void sum() {
         std::cin >> x;
 std::cout << "Give the amount of second letter: ";
         std::cin >> y;
-        std::cout << x + y << "\n";
+        std::cout << "Your sum is equal to:" << x + y << "\n";
 }
 
 void degradetion() {
@@ -70,21 +70,21 @@ void degradetion() {
     std::cin >> x;
     std::cout << "Give the amount of second letter: ";
         std::cin >> y;
-        std::cout << x - y << "\n";
+        std::cout << "Your degradetion is equal to: " << x - y << "\n";
 }
 void multiplication() {
             std::cout << "Give the amount of first letter: ";
     std::cin >> x;
     std::cout << "Give the amount of second letter: ";
         std::cin >> y;
-        std::cout << x * y << "\n";
+        std::cout << "Your multiplication is equal to: " << x * y << "\n";
 }
 void devision() {
             std::cout << "Give the amount of first letter: ";
     std::cin >> x;
     std::cout << "Give the amount of second letter: ";
         std::cin >> y;
-        std::cout << x / y << "\n";
+        std::cout << "Your devision is equal to: " << x / y << "\n";
 }
 void lucky8() {
 std::random_device rd;
@@ -120,7 +120,7 @@ std::random_device rd;
 
     } while (!(choice == 'n' || choice == 'N'));
 
-    std::cout << "Thanks for playing!\n";
+    std::cout << "Thanks for playing! (Press 9 for info)" << "\n";
     }
 
 
