@@ -17,12 +17,12 @@ unsigned long long simulateJackpot(std::mt19937 &gen, std::uniform_int_distribut
         int num = dist(gen);
         ++rolls;
 
-        // Show animation only if enabled and rolls < 500
-        if (animate && rolls < 500) {
-            if (rolls % 5 == 0) { // Print every 5th number for speed
+        // Show animation only if enabled and rolls < 5000
+        if (animate && rolls < 5000) {
+            if (rolls % 10 == 0) { // Print every 10th number for speed
                 std::cout << num << " ";
                 std::cout.flush();
-                std::this_thread::sleep_for(std::chrono::milliseconds(2)); // much faster
+                std::this_thread::sleep_for(std::chrono::milliseconds(1)); // much faster
             }
         }
 
@@ -98,7 +98,7 @@ std::random_device rd;
         std::cout << "\nRolling until jackpot...\n";
         unsigned long long rolls = simulateJackpot(gen, dist, true);
 
-        std::cout << "\nI just hit a jackpot after " << rolls << " rolls!\n";
+        std::cout << "\nYou just hit a jackpot after " << rolls << " rolls!\n";
 
         // Luck score
         double luckScore = 100000.0 / rolls;
